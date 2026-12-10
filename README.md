@@ -2,14 +2,14 @@
 
 **Mobile & Full-Stack Engineer** at ABC Logistics · Kayseri, Turkey
 
-I build cross-platform mobile apps with Flutter and React Native, and the Node.js and AWS backends behind them. In 5+ years I have shipped 20+ apps to the App Store, Google Play and the web, across logistics, e-commerce, fintech and AR.
+I build cross-platform mobile apps with React Native and Flutter, and the Node.js, NestJS and AWS backends behind them. At ABC Logistics I am the main developer of four React Native apps for iOS and Android, and I also write the services, panel screens and ERP integrations they depend on.
 
-[LinkedIn](https://www.linkedin.com/in/selmancan-k%C4%B1l%C4%B1n%C3%A7) · [Email](mailto:klnc.selmancan@gmail.com) · [CV (EN)](./Selmancan%20Kilinc%20-%20EN%20-%20CV.pdf)
+[LinkedIn](https://www.linkedin.com/in/selmancan-kilinc) · [Email](mailto:klnc.selmancan@gmail.com) · [CV (EN)](./Selmancan%20Kilinc%20-%20CV%20-%20EN.pdf) · [CV (TR)](./Selmancan%20Kilinc%20-%20CV%20-%20TR.pdf)
 
 ## Now
 
-- Building React Native fleet and operations apps at ABC Logistics, used across four continents.
-- Running serverless services on AWS (Cognito, API Gateway, Lambda, DynamoDB) and automating releases with GitHub Actions and n8n.
+- Building React Native apps at ABC Logistics for customers, field and office staff, and an AI assistant for managers.
+- Writing NestJS services on PostgreSQL, running an invoice integration on AWS Lambda with n8n workflows, and automating releases with GitHub Actions and fastlane.
 - Measuring how C++, Rust, Go, Java and Python handle physics-aware route optimization in [polyglot-route-benchmark](https://github.com/selmancanklnc/polyglot-route-benchmark).
 
 ## Selected work

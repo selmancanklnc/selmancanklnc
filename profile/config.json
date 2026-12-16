@@ -7,9 +7,9 @@
   "avatar": {
     "file": "avatar.jpg",
     "crop": {
-      "left": 0.25,
-      "top": 0.02,
-      "size": 0.5
+      "left": 0.27,
+      "top": 0.05,
+      "size": 0.44
     },
     "backgroundAbove": 0.72
   },

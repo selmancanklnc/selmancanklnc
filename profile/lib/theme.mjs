@@ -9,6 +9,9 @@ export const THEMES = {
     muted: '#7A5E5A',
     squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
     glow: '#FFFFFF',
+    // Portrait shades, empty to most ink, evenly spaced in lightness so facial detail survives.
+    portrait: ['#F1E2DD', '#F9C9C2', '#F28F86', '#E8484B', '#E1141A', '#A80C12', '#5E070A'],
+    portraitGamma: 1,
   },
   dark: {
     name: 'dark',
@@ -18,6 +21,9 @@ export const THEMES = {
     muted: '#A98F8B',
     squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
     glow: '#FFD9D6',
+    // Empty to brightest; the top shade is a pale highlight so the lit side of the face reads.
+    portrait: ['#24100F', '#4A0E12', '#7A1016', '#AD1219', '#E1141A', '#FF6064', '#FFB4B0'],
+    portraitGamma: 1.3,
   },
 };
 

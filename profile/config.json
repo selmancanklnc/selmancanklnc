@@ -7,11 +7,11 @@
   "avatar": {
     "file": "avatar.jpg",
     "crop": {
-      "left": 0.36,
-      "top": 0.05,
-      "size": 0.3
+      "left": 0.25,
+      "top": 0.02,
+      "size": 0.5
     },
-    "backgroundAbove": 0.64
+    "backgroundAbove": 0.72
   },
   "about": [
     {

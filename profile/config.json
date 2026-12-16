@@ -1,0 +1,224 @@
+{
+  "username": "selmancanklnc",
+  "headerName": "SELMANCAN",
+  "fullName": "Selmancan Kılınç",
+  "role": "Mobile & full-stack engineer who ships React Native and Flutter apps",
+  "location": "Kayseri, Türkiye",
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": {
+      "left": 0.25,
+      "top": 0.02,
+      "size": 0.5
+    },
+    "backgroundAbove": 0.72
+  },
+  "about": [
+    {
+      "message": "building four React Native apps at ABC Logistics",
+      "date": "today"
+    },
+    {
+      "message": "writing NestJS services, AWS Lambda jobs and n8n flows",
+      "date": "this week"
+    },
+    {
+      "message": "released terminal-akvaryum, live ASCII scenes for the terminal",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "benchmarked C++, Rust, Go, Java and Python on route optimization",
+      "date": "Sep 2026"
+    },
+    {
+      "message": "shipped LuckyTable in Flutter and CatchMe in Unity",
+      "date": "Apr 2024"
+    },
+    {
+      "message": "built AR apps: makeup try-on and LearnAR",
+      "date": "2021"
+    },
+    {
+      "message": "init: mobile developer, Kayseri",
+      "date": "2020"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Flutter",
+      "icon": "flutter"
+    },
+    {
+      "name": "React Native",
+      "icon": "react"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "NestJS",
+      "icon": "nestjs"
+    },
+    {
+      "name": ".NET",
+      "icon": "dotnet"
+    },
+    {
+      "name": "GraphQL",
+      "icon": "graphql"
+    },
+    {
+      "name": "AWS",
+      "icon": "line:cloud"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Terraform",
+      "icon": "terraform"
+    },
+    {
+      "name": "Actions",
+      "icon": "githubactions"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "Kafka",
+      "icon": "apachekafka"
+    },
+    {
+      "name": "Unity",
+      "icon": "unity"
+    }
+  ],
+  "projects": [
+    {
+      "name": "polyglot-route-benchmark",
+      "url": "https://github.com/selmancanklnc/polyglot-route-benchmark",
+      "description": "Reproducible benchmark of physics-aware vehicle routing across C++, Rust, Go, Java and Python.",
+      "language": "Python",
+      "tags": [
+        "benchmark",
+        "routing",
+        "multi-core"
+      ]
+    },
+    {
+      "name": "terminal-akvaryum",
+      "url": "https://github.com/selmancanklnc/terminal-akvaryum",
+      "description": "Live ASCII scenes in your terminal, from a clownfish tank to the four seasons.",
+      "language": "Python",
+      "tags": [
+        "cli",
+        "ascii",
+        "macOS"
+      ]
+    },
+    {
+      "name": "LuckyTable",
+      "url": "https://github.com/selmancanklnc/LuckyTable",
+      "description": "Real-time campaign and raffle app for iOS and Android.",
+      "language": "Dart",
+      "tags": [
+        "flutter",
+        "real-time"
+      ]
+    },
+    {
+      "name": "CatchMe",
+      "url": "https://github.com/selmancanklnc/CatchMe",
+      "description": "3D mobile runner game built with Unity.",
+      "language": "C#",
+      "tags": [
+        "unity",
+        "game"
+      ]
+    },
+    {
+      "name": "LearnAR",
+      "url": "https://github.com/selmancanklnc/LearnAR",
+      "description": "AR-powered learning platform built with Unity and ARCore.",
+      "language": "C#",
+      "tags": [
+        "unity",
+        "arcore",
+        "education"
+      ]
+    },
+    {
+      "name": "PraNomi",
+      "url": "https://github.com/selmancanklnc/PraNomi",
+      "description": "Pre-accounting app for iOS and Android.",
+      "language": "C#",
+      "tags": [
+        "xamarin",
+        ".NET MAUI"
+      ]
+    },
+    {
+      "name": "T-AR_Makeup",
+      "url": "https://github.com/selmancanklnc/T-AR_Makeup",
+      "description": "Virtual makeup try-on with augmented reality on Android.",
+      "language": "Java",
+      "tags": [
+        "arcore",
+        "android"
+      ]
+    },
+    {
+      "name": "WhoIsThis",
+      "url": "https://github.com/selmancanklnc/WhoIsThis",
+      "description": "Football trivia game with live leaderboards.",
+      "language": "C#",
+      "tags": [
+        "unity",
+        "websocket"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/selmancan-kilinc",
+      "icon": "line:in"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/selmancanklnc",
+      "icon": "github"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:klnc.selmancan@gmail.com",
+      "icon": "line:mail"
+    },
+    {
+      "label": "CV (EN)",
+      "url": "./Selmancan%20Kilinc%20-%20CV%20-%20EN.pdf",
+      "icon": "line:file"
+    },
+    {
+      "label": "CV (TR)",
+      "url": "./Selmancan%20Kilinc%20-%20CV%20-%20TR.pdf",
+      "icon": "line:file"
+    }
+  ]
+}

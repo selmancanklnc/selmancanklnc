@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): 1240 commits, 86 PRs, 23 issues, 11 stars, 19 repos"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages (sample data): TypeScript 42%, C# 26%, Dart 14%, Python 9%, Java 5%, Other 4%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 135 commits, 8 PRs, 1 issues, 11 stars, 19 repos"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Dart 70%, C# 17%, ShaderLab 2%, Python 2%, Java 2%, Other 7%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions (sample data): 1204 in the last year, current streak 3 days, longest streak 10 days"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 2541 in the last year, current streak 2 days, longest streak 13 days"></picture>
 </p>
 
 <p align="center">

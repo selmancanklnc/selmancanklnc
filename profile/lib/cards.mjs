@@ -28,7 +28,7 @@ export async function headerCard({ theme, config, avatarGrid }) {
   const parts = [];
 
   // Photo grid. Light mode inks the dark parts of the face, dark mode lights the bright parts.
-  const shades = ramp(theme, 7);
+  const shades = theme.portrait;
   const n = avatarGrid.size;
   const cell = 9;
   const ox = 30;
@@ -42,8 +42,8 @@ export async function headerCard({ theme, config, avatarGrid }) {
         parts.push(sq(x, y, cell - 1, shades[0]));
         continue;
       }
-      const t = theme.name === 'light' ? 1 - px.lum : px.lum;
-      const level = 1 + Math.round(t * 5);
+      const t = (theme.name === 'light' ? 1 - px.lum : px.lum) ** theme.portraitGamma;
+      const level = 1 + Math.round(t * (shades.length - 2));
       const delay = ((r + c) / (2 * n)) * 1.6;
       parts.push(sq(x, y, cell - 1, shades[level], ` class="${tl.cls('pop', delay)}"`));
     }

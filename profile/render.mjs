@@ -36,13 +36,11 @@ async function avatarGrid(size = 40) {
     width: Math.round(crop.size * side),
     height: Math.round(crop.size * side),
   };
-  const { data: raw } = await img
-    .extract(box)
-    .resize(size, size, { fit: 'cover' })
-    .greyscale()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const values = [...raw].map((v) => v / 255);
+  const face = await img.extract(box).greyscale().toBuffer();
+  const plain = await sharp(face).resize(size, size, { fit: 'cover' }).greyscale().raw().toBuffer();
+  // Sharpened before shrinking, so eyes, nose and mouth keep an edge at 40x40.
+  const detail = await sharp(face).sharpen({ sigma: 2 }).resize(size, size, { fit: 'cover', kernel: 'lanczos3' }).greyscale().raw().toBuffer();
+  const values = [...plain].map((v) => v / 255);
 
   // Background: light pixels reachable from the edges, so a bright forehead stays part of the face.
   const background = new Uint8Array(size * size);
@@ -62,15 +60,22 @@ async function avatarGrid(size = 40) {
     if (c < size - 1) queue.push(k + 1);
   }
 
-  const face = values.filter((_, k) => !background[k]).sort((a, b) => a - b);
-  const lo = face[Math.floor(face.length * 0.02)] ?? 0;
-  const hi = face[Math.floor(face.length * 0.98)] ?? 1;
+  // Brightness as rank among face pixels (histogram equalisation), so every shade gets used.
+  const tones = [...detail].map((v) => v / 255);
+  const sorted = tones.filter((_, k) => !background[k]).sort((a, b) => a - b);
+  const rank = (v) => {
+    let lo = 0;
+    let hi = sorted.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (sorted[mid] < v) lo = mid + 1;
+      else hi = mid;
+    }
+    return sorted.length ? lo / sorted.length : 0;
+  };
   return {
     size,
-    cells: values.map((v, k) => ({
-      background: background[k] === 1,
-      lum: Math.min(1, Math.max(0, (v - lo) / (hi - lo || 1))),
-    })),
+    cells: tones.map((v, k) => ({ background: background[k] === 1, lum: rank(v) })),
   };
 }
 

@@ -36,13 +36,14 @@ async function avatarGrid(size = 40) {
     width: Math.round(crop.size * side),
     height: Math.round(crop.size * side),
   };
-  const face = await img.extract(box).greyscale().toBuffer();
-  const plain = await sharp(face).resize(size, size, { fit: 'cover' }).greyscale().raw().toBuffer();
+  const face = await img.clone().extract(box).greyscale().toBuffer();
+  // Colour, for telling the cream wall from sunlit skin: skin keeps a low blue channel however bright it is.
+  const colour = await img.clone().extract(box).resize(size, size, { fit: 'cover' }).removeAlpha().raw().toBuffer();
   // Sharpened before shrinking, so eyes, nose and mouth keep an edge at 40x40.
   const detail = await sharp(face).sharpen({ sigma: 2 }).resize(size, size, { fit: 'cover', kernel: 'lanczos3' }).greyscale().raw().toBuffer();
-  const values = [...plain].map((v) => v / 255);
+  const values = Array.from({ length: size * size }, (_, k) => Math.min(colour[k * 3], colour[k * 3 + 1], colour[k * 3 + 2]) / 255);
 
-  // Background: light pixels reachable from the edges, so a bright forehead stays part of the face.
+  // Background: pale pixels (every channel high) reachable from the edges, so a bright forehead, lips or chin stay part of the face.
   const background = new Uint8Array(size * size);
   const queue = [];
   for (let i = 0; i < size; i++) {

@@ -1,7 +1,5 @@
-// Reads GitHub data for the configured user and saves it to profile/data/github.json.
+// Reads public GitHub data for the configured user and saves it to profile/data/github.json.
 // Needs GITHUB_TOKEN; without it, prints a message and exits cleanly so render falls back to sample data.
-// The counts cover every repository the token can read: the user's own token adds private ones,
-// the Action's built-in token sees public ones only.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,17 +26,6 @@ async function gql(query, variables) {
   return json.data;
 }
 
-async function rest(path) {
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'profile-cards' },
-  });
-  const json = await res.json();
-  if (!res.ok) {
-    throw new Error(`GitHub REST ${path} failed (${res.status}): ${JSON.stringify(json)}`);
-  }
-  return json;
-}
-
 const login = config.username;
 
 const profile = await gql(
@@ -48,6 +35,7 @@ const profile = await gql(
       pullRequests { totalCount }
       issues { totalCount }
       contributionsCollection {
+        contributionYears
         contributionCalendar {
           totalContributions
           weeks { contributionDays { date contributionCount contributionLevel } }
@@ -59,11 +47,19 @@ const profile = await gql(
 );
 const user = profile.user;
 
-// All-time commits: the contributions API reports organisation commits only as a private total,
-// so commit search counts them instead (default branches of every repository the token can read).
-const { total_count: commits } = await rest(`/search/commits?q=${encodeURIComponent(`author:${login}`)}&per_page=1`);
+// All-time commits: one contributions query per year the account was active.
+let commits = 0;
+for (const year of user.contributionsCollection.contributionYears) {
+  const data = await gql(
+    `query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) { contributionsCollection(from: $from, to: $to) { totalCommitContributions } }
+    }`,
+    { login, from: `${year}-01-01T00:00:00Z`, to: `${year}-12-31T23:59:59Z` },
+  );
+  commits += data.user.contributionsCollection.totalCommitContributions;
+}
 
-// Owned repositories, private ones included: count, stars and language sizes (forks left out).
+// Owned public repositories: count, stars and language sizes (forks left out).
 let repos = 0;
 let stars = 0;
 const languages = {};
@@ -72,7 +68,7 @@ do {
   const data = await gql(
     `query($login: String!, $cursor: String) {
       user(login: $login) {
-        repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
+        repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
           totalCount
           pageInfo { hasNextPage endCursor }
           nodes {

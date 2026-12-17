@@ -23,6 +23,11 @@ const root = join(here, '..');
 const cardsDir = join(here, 'cards');
 const config = JSON.parse(await readFile(join(here, 'config.json'), 'utf8'));
 const data = await loadData(join(here, 'data', 'github.json'), config.username);
+// Counts measured once with private repositories included; the daily fetch only sees public ones.
+if (config.pinned) {
+  data.stats = { ...data.stats, ...config.pinned.stats };
+  data.languages = config.pinned.languages ?? data.languages;
+}
 
 // The photo, cropped to the face, as a size x size grid of brightness values.
 async function avatarGrid(size = 40) {

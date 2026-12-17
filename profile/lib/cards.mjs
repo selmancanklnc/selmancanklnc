@@ -223,7 +223,7 @@ export async function statsCard({ theme, data }) {
     ['stars', data.stats.stars],
     ['repos', data.stats.repos],
   ];
-  const parts = [titleRow(theme, { title: 'stats', command: 'all time, public' })];
+  const parts = [titleRow(theme, { title: 'stats', command: 'all time, public + private' })];
   if (data.sample) parts.push(sampleBadge(theme, HALF - 24, 26));
   const shades = ramp(theme, 6);
   const colW = (HALF - 60) / items.length;

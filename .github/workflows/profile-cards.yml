@@ -33,7 +33,7 @@ jobs:
       - name: Fetch GitHub data
         run: npm run fetch
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Render cards
         run: npm run render
       - name: Commit if changed
